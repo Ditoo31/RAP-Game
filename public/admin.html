@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ular Tangga – Admin</title>
+  <link rel="stylesheet" href="/style.css" />
+  <!-- Urutan WAJIB: socket.io dulu, lalu client.js (tanpa defer) -->
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/client.js"></script>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h2>🐍🎛️ Ular Tangga <span class="small">(Admin)</span></h2>
+      <div class="badge">Kode: <span id="codeBadge">-</span></div>
+    </div>
+
+    <div class="card">
+      <div class="row" style="gap:8px">
+        <button id="createBtn" class="btn primary">Buat Room</button>
+        <div id="adminControls" style="display:none" class="row">
+          <button id="startBtn" class="btn primary">Mulai Game</button>
+          <button id="resetBtn" class="btn ghost">Reset</button>
+        </div>
+      </div>
+      <p class="small">Setelah Room dibuat, bagikan kode ke pemain.</p>
+    </div>
+
+    <div class="row" style="gap:16px;align-items:flex-start">
+      <div class="card" style="flex:1">
+        <h3>Board</h3>
+        <div id="board"></div>
+      </div>
+      <div class="card" style="width:340px">
+        <h3>Daftar Pemain</h3>
+        <div id="players" class="list"></div>
+        <div id="turnBox" class="notice" style="margin-top:8px">Giliran: -</div>
+        <div id="lastAction" class="small" style="margin-top:8px">-</div>
+      </div>
+    </div>
+
+    <div class="footer">Tip: Klik tombol <b>Kick</b> untuk mengeluarkan pemain sebelum mulai.</div>
+  </div>
+
+  <script>
+    // Panggil init setelah client.js termuat → UT sudah ada
+    UT.initAdminPage();
+
+    // Render pemain untuk admin (dengan tombol Kick)
+    socket.on('room:state', (state) => {
+      CURRENT.state = state;
+      UT.renderAdminPlayers(state);
+      paintPawns(state);
+      paintTurn(state);
+      document.getElementById('codeBadge').textContent = state.code || '-';
+    });
+  </script>
+</body>
+</html>

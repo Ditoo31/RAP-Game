@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ular Tangga – Pemain</title>
+  <link rel="stylesheet" href="/style.css" />
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/client.js"></script>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h2>🐍🎲 Ular Tangga <span class="small">(Pemain)</span></h2>
+      <div class="badge">Room: <span id="roomCode">-</span></div>
+    </div>
+
+    <div id="joinCard" class="card">
+      <form id="joinForm" class="row" style="gap:12px;flex-wrap:wrap">
+        <input id="joinCode" class="input" placeholder="Kode Room (contoh: AB12)" required style="max-width:160px">
+        <input id="joinName" class="input" placeholder="Nama Kamu" required style="max-width:220px">
+        <button class="btn primary" type="submit">Gabung</button>
+      </form>
+      <p class="small" style="margin-top:8px">Minta kode Room dari Admin.</p>
+    </div>
+
+    <div id="gameCard" class="card" style="display:none">
+      <div class="row" style="justify-content:space-between">
+        <div id="turnBox" class="notice">Giliran: -</div>
+        <button id="rollBtn" class="btn primary">🎲 Lempar Dadu</button>
+      </div>
+      <div id="lastAction" class="small" style="margin-top:8px">-</div>
+      <div class="row" style="gap:16px;align-items:flex-start;margin-top:12px">
+        <div style="flex:1">
+          <div id="board"></div>
+        </div>
+        <div style="width:280px">
+          <div class="card">
+            <h3>Daftar Pemain</h3>
+            <div id="players" class="list"></div>
+          </div>
+          <p class="small">Hanya pemain yang gilirannya dapat menekan tombol dadu.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">© 2025 Ular Tangga</div>
+  </div>
+  <script>
+    UT.initPlayerPage();
+  </script>
+</body>
+</html>
